@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TS-06 — Безопасный каталог</title>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <p class="eyebrow">Практическая работа TS-06</p>
+        <h1>Безопасный импорт каталога</h1>
+        <p class="intro">JSON сначала разбирается как unknown, затем проверяется и только после этого попадает в каталог.</p>
+      </header>
+
+      <section class="panel">
+        <label for="json-input">JSON-массив товаров</label>
+        <textarea id="json-input" rows="10" spellcheck="false">[
+  { "id": 1, "name": "Клавиатура", "price": 4500, "available": true, "category": "Периферия" },
+  { "id": 2, "name": "Монитор", "price": 18000, "available": true, "category": "Комплектующие" },
+  { "id": 3, "name": "Коврик", "price": 900, "available": false }
+]</textarea>
+        <div class="actions">
+          <button id="import-button" type="button">Проверить и импортировать</button>
+          <button id="sample-button" class="secondary" type="button">Вставить пример</button>
+          <button id="reset-button" class="danger" type="button">Сбросить сохранение</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Готово к импорту.</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Каталог</h2>
+          <span id="counter">0 товаров</span>
+        </div>
+        <div id="products" class="products"></div>
+        <p id="empty" class="empty">Каталог пока пуст.</p>
+      </section>
+      <footer>Данные в localStorage повторно проверяются при каждой загрузке страницы.</footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
