@@ -25,13 +25,13 @@ const productCount = document.querySelector<HTMLSpanElement>("#product-count");
 const summaryCount = document.querySelector<HTMLElement>("#summary-count");
 const totalPrice = document.querySelector<HTMLElement>("#total-price");
 
-const requiredElements = [
-  form, nameInput, categoryInput, priceInput, quantityInput, featuredInput,
-  submitButton, cancelEditButton, formHeading, errorElement, productList,
-  categoryFilter, productCount, summaryCount, totalPrice,
-];
-
-if (requiredElements.some((element) => element === null)) {
+if (
+  form === null || nameInput === null || categoryInput === null
+  || priceInput === null || quantityInput === null || featuredInput === null
+  || submitButton === null || cancelEditButton === null || formHeading === null
+  || errorElement === null || productList === null || categoryFilter === null
+  || productCount === null || summaryCount === null || totalPrice === null
+) {
   document.body.textContent = "Не удалось запустить приложение: в HTML отсутствует обязательный элемент.";
 } else {
   let products: Product[] = [];
