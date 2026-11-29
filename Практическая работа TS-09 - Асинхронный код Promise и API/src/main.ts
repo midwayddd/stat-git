@@ -1,3 +1,5 @@
+import "./style.css";
+
 interface ApiTask {
   userId: number;
   id: number;
